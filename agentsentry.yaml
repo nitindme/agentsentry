@@ -1,0 +1,49 @@
+# AgentSentry Configuration
+# Full configuration reference
+
+# Budget and Loop Controls
+max_budget_usd: 10.0          # Maximum USD budget per session
+max_loops: 50                  # Maximum loop iterations before termination
+
+# Database Configuration
+enable_db_logging: true
+database_url: "postgresql://user:pass@localhost:5432/agentsentry"  # or sqlite:///agentsentry.db
+
+# Logging
+log_level: "INFO"              # DEBUG, INFO, WARNING, ERROR, CRITICAL
+
+# Telemetry & Observability
+telemetry:
+  enabled: true
+  service_name: "agentsentry"
+  otlp_endpoint: null          # Optional: OTLP collector endpoint
+  
+# Token Pricing (USD per 1K tokens)
+pricing:
+  gpt-4:
+    prompt: 0.03
+    completion: 0.06
+  gpt-4-turbo:
+    prompt: 0.01
+    completion: 0.03
+  gpt-3.5-turbo:
+    prompt: 0.0015
+    completion: 0.002
+  claude-3-opus:
+    prompt: 0.015
+    completion: 0.075
+  claude-3-sonnet:
+    prompt: 0.003
+    completion: 0.015
+  claude-3-haiku:
+    prompt: 0.00025
+    completion: 0.00125
+
+# Framework-Specific Settings
+adapters:
+  crewai:
+    enabled: true
+  autogen:
+    enabled: true
+  langchain:
+    enabled: true
